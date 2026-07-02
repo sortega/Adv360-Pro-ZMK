@@ -28,6 +28,7 @@ the common core.
 | Numeric keypad | - | Layer 1 (keypad) |
 | Hardware/BT/RGB controls | Part of layer 2 | Layer 3 (mod) |
 | Training mode | - | Layer 4 (restricted) |
+| Gaming (homerow mods off) | Layer 3 | Layer 5 (gaming) |
 
 ## Consistent Elements (the common core)
 
@@ -48,6 +49,11 @@ These are aligned between both keyboards:
   - Row 1: ( )
   - Row 2: { }
   - Row 3: \[ \]
+- **Gaming mode (homerow mods off)**: both boards have a transparent overlay layer
+  that replaces the 8 homerow mod-taps (A/S/D/F, J/K/L/;) with plain letters while
+  passing every other key through to the layers below (**Voyager layer 3**, **Adv360
+  layer 5 `gaming`**). The overlay itself is identical; the *toggle mechanism differs*
+  by board because of Oryx's constraints (see Inconsistency #11).
 
 ## Inconsistencies
 
@@ -105,6 +111,20 @@ These are aligned between both keyboards:
 - **Voyager**: LT(1,TAB) left thumb for fn, TT(2) right pinky for media/nav
 - **Adv360**: lt(2,TAB) left thumb for fn, mo2 on many positions, tog1 for keypad,
   mo3 for mod, tog4 for training
+
+### 11. Gaming-mode toggle mechanism
+The gaming overlay is identical on both boards (see Consistent Elements), but the way
+it's toggled differs:
+- **Adv360**: double-tap the training key -- a tap-dance (`td_train`: 1 tap = `&tog 4`
+  training, 2 taps = `&tog 5` gaming). No dedicated key spent.
+- **Voyager**: a dedicated toggle-Layer-3 key on the **bottom-left corner** (a key
+  that was previously unused/transparent).
+- **Why they differ**: Oryx cannot reproduce the Adv360's tap-dance here. Two Oryx
+  limitations forced the dedicated key: (a) Oryx has no combos at all, and (b) a
+  single key cannot have both a *hold* action and a *double-tap* action -- QMK models
+  "hold" as a hold-tap and "double-tap" as a tap-dance, which are mutually exclusive,
+  so Oryx silently drops one when you set the other. Rather than sacrifice an existing
+  key's hold, the Voyager uses a spare corner key.
 
 ## Possible Next Steps
 
