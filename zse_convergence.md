@@ -9,12 +9,12 @@ and identify remaining inconsistencies.
 |---|---------|---------------|
 | Keys | 52 (4x6 + 2 thumb) | ~76 (5x7 + inner cols + 6 thumb) |
 | Rows | 4 | 5 (extra bottom row) |
-| Inner columns | None | 2 per side (arrows, DEL, etc.) |
+| Inner columns | None | 2 per side (arrows, Hyper+Z, etc.) |
 | Thumb keys | 2 per side | 6 per side |
 | Firmware | QMK | ZMK |
 
-The Adv360 has an entire extra bottom row (row 4: mo2, grave, tog4, Home, End,
-..., PgDn, PgUp, [, ], mo2), inner columns between the halves, and a much larger
+The Adv360 has an entire extra bottom row (row 4: ESC, grave, tog4, Home, End,
+..., PgDn, PgUp, [, ], DEL), inner columns between the halves, and a much larger
 thumb cluster. The convergence strategy uses the Voyager's 52-key footprint as
 the common core.
 
@@ -39,6 +39,7 @@ These are aligned between both keyboards:
 - **Left thumb core**: BSPC + LT(fn, TAB) on both
 - **Right thumb core**: ENTER + SPACE on both
 - **Row 1**: TAB left, BSLH right
+- **Row 2 left**: grave/backtick at col 0 on both
 - **Row 2 right**: SQT (single quote)
 - **Fn layer F-keys**: F1-F5 on left number row, F6-F10 on right, F11 top-right, F12 far-right row 1
 - **Fn layer nav cluster** on right side: arrows (inverted-T at HJKL) with PgUp/PgDn flanking
@@ -50,16 +51,15 @@ These are aligned between both keyboards:
 
 ## Inconsistencies
 
-### 1. Grave/backtick position
-- **Voyager**: Row 2, col 0 (left of homerow A, where ESC usually sits)
-- **Adv360**: Row 4, col 1 (bottom row, Adv360-only key)
-- Adv360 uses row 2 col 0 for a separate ESC key instead
+### 1. Dedicated ESC and DEL keys
+- **Voyager**: No separate ESC (only mod-tap on =); DEL on fn layer left thumb
+- **Adv360**: ESC on row 4 col 0, DEL on row 4 last col right (both Adv360-extra keys)
+- These are convenient extras that don't conflict with the common layout
 
-### 2. Dedicated ESC key
-- **Voyager**: No separate ESC -- only the mod-tap on = at top-left
-- **Adv360**: Has both mod-tap ESC/= (top-left) AND a dedicated ESC at row 2 col 0
-- The Adv360 ESC at row 2 col 0 is redundant with the mod-tap and uses a position
-  that could match the Voyager's grave
+### 2. Hyper+Z
+- **Adv360**: `LG(LA(LS(LC(Z))))` on center column (row 2, left inner)
+- **Voyager**: No equivalent -- no inner columns exist
+- Adv360-only shortcut using a key position the Voyager doesn't have
 
 ### 3. Dedicated shift keys
 - **Voyager**: Row 3 col 0 left is transparent (no dedicated LSHFT), row 3 right last
@@ -68,45 +68,40 @@ These are aligned between both keyboards:
 - These are Adv360-extra keys that don't need to match, but worth noting
   the Voyager is more committed to homerow-only modifiers
 
-### 4. DEL key
-- **Voyager**: Left thumb in fn layer (replaces BSPC position)
-- **Adv360**: Base layer center column (row 2, inner col)
-- Both have DEL accessible but through different mechanisms
-
-### 5. Caps Word vs Tap Dance
+### 4. Caps Word vs Tap Dance
 - **Voyager**: DANCE_0 on fn layer D position -- single-tap = shift, double-tap = Caps Lock
 - **Adv360**: caps_word on base layer center column
 - Different features (Caps Lock vs caps_word) in different locations
 
-### 6. Media controls
+### 5. Media controls
 - **Voyager**: Dedicated layer 2 left side -- PREV/NEXT/STOP/PLAY on homerow,
   VOL_DOWN/VOL_UP/MUTE above
 - **Adv360**: Fn layer (2) inner columns -- C_PREV/C_NEXT on inner left,
   C_VOL_UP/C_VOL_DOWN on inner right, C_PLAY_PAUSE and K_MUTE on bottom row
 - Same keys available but very different ergonomic positions
 
-### 7. Home/End
+### 6. Home/End
 - **Voyager**: Layer 2 right side (HOME/END on row 1 cols 1/3)
 - **Adv360**: Base layer row 4 (extra Adv360 keys)
 - PgUp/PgDn are now aligned in the fn layer nav cluster (see Consistent Elements),
   but Home/End remain Voyager-layer-2-only vs Adv360-base-row-4-only
 
-### 8. Tab switching (Ctrl+Tab / Ctrl+Shift+Tab)
+### 7. Tab switching (Ctrl+Tab / Ctrl+Shift+Tab)
 - **Voyager**: Layer 2, row 3 right side
 - **Adv360**: Not present anywhere
 
-### 9. Fn layer left homerow mods
+### 8. Fn layer left homerow mods
 - **Voyager**: Explicit GUI/ALT/DANCE_0/CTL on fn layer left homerow (layer 1 row 2)
 - **Adv360**: Transparent -- inherits homerow mods from base layer
 - Functionally equivalent since transparent passes through, but the Voyager
   is explicit (possibly because QMK handles layer transparency differently)
 
-### 10. Right pinky bottom row
+### 9. Right pinky bottom row
 - **Voyager**: TT(2) -- tap-toggle for media/nav layer
 - **Adv360**: RSHFT
 - This is the Voyager's only way to reach its layer 2; Adv360 doesn't need it
 
-### 11. Layer activation model
+### 10. Layer activation model
 - **Voyager**: LT(1,TAB) left thumb for fn, TT(2) right pinky for media/nav
 - **Adv360**: lt(2,TAB) left thumb for fn, mo2 on many positions, tog1 for keypad,
   mo3 for mod, tog4 for training
@@ -115,31 +110,27 @@ These are aligned between both keyboards:
 
 ### High-value convergence changes
 
-1. **Move grave to row 2 col 0 on Adv360** (replacing the redundant ESC).
-   This matches the Voyager and eliminates a key that duplicates the mod-tap.
-
-2. **Add Ctrl+Tab / Ctrl+Shift+Tab to Adv360 fn layer**. The Voyager has these
+1. **Add Ctrl+Tab / Ctrl+Shift+Tab to Adv360 fn layer**. The Voyager has these
    for browser/editor tab switching. Could go on the fn layer right side where
    there are currently transparent keys.
 
-3. **Unify media key positions**. The Voyager's left-homerow arrangement
+2. **Unify media key positions**. The Voyager's left-homerow arrangement
    (PREV/NEXT/STOP/PLAY) is arguably more ergonomic than the Adv360's inner
    columns. Consider moving media controls to the fn layer left homerow on Adv360.
 
 ### Lower priority
 
-4. **Add Home/End to Adv360 fn layer** mirroring Voyager layer 2 positions.
+3. **Add Home/End to Adv360 fn layer** mirroring Voyager layer 2 positions.
    PgUp/PgDn are already aligned in the fn nav cluster.
 
-5. **Evaluate caps_word vs Caps Lock**. The Voyager uses a tap-dance for Caps Lock;
+4. **Evaluate caps_word vs Caps Lock**. The Voyager uses a tap-dance for Caps Lock;
    the Adv360 uses ZMK's caps_word (auto-deactivates after a word). Consider whether
    to align on one behavior.
 
 ## Known Issues and Bugs
 
-1. **Adv360 `make` fails**: The Makefile uses `docker run -it` which fails in
-   non-TTY contexts (CI, editor terminals). The `-it` flag should be `-i` or
-   removed.
+1. **Adv360 `make` requires a TTY**: The upstream Makefile uses `docker run -it`
+   which fails in non-interactive contexts. Fixed locally by removing `-it`.
 
 2. **Voyager DUAL_FUNC_0 complexity**: Defined as `LT(15, KC_P)` but entirely
    overridden by `process_record_user` to behave as tap=EQUAL, hold=ESC. Layer 15
